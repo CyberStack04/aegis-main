@@ -6,7 +6,8 @@ Live:
 
 Aegis: particle globe with live attack arcs, a selected country and the live feed panel
 
-🎬 Demo GIF placeholder. Record a short clip of the gestures (for example with Kap or ScreenToGif), save it as docs/demo.gif, and replace this note with ![Demo](docs/demo.gif).
+🎬 Demo 
+
 
 🔒 Privacy: your camera stream never leaves your device. Hand tracking runs locally in a Web Worker; frames are never uploaded, stored, or sent anywhere. The app makes no third-party requests at all: the model, the WebAssembly runtime and the fonts are self-hosted.
 
