@@ -1,4 +1,3 @@
-<img width="1440" height="900" alt="image" src="https://github.com/user-attachments/assets/0aef08d4-cb56-489a-b756-ecefa4de7db4" /># aegis-main
 Gesture-controlled 3D cyber threat map in the browser: MediaPipe hand tracking, three.js particle globe, simulated attack feed. Camera never leaves your device.
 A gesture-controlled 3D cyber threat map that runs entirely in your browser. Spin a 20,000-particle Earth with an open hand, spread two hands to zoom, point at a country to inspect it, pinch to select it, and pinch-and-hold to purge every active attack in a shockwave.
 
