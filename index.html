@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Aegis: a gesture-controlled 3D cyber threat map. Hand tracking runs entirely in your browser."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23ebe7df' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%2380d7ff'/%3E%3C/svg%3E"
+    />
+    <title>Aegis</title>
+  </head>
+  <body>
+    <video id="cam" playsinline muted aria-hidden="true"></video>
+    <canvas id="scene" aria-label="Interactive particle globe"></canvas>
+    <div id="vignette" aria-hidden="true"></div>
+    <canvas id="overlay" aria-hidden="true"></canvas>
+
+    <header class="brand">
+      <h1>Aegis</h1>
+      <div class="sub">Gesture-controlled threat map · simulated feed</div>
+      <div class="credit">Created by Digihustlepro</div>
+    </header>
+
+    <nav class="controls" aria-label="View controls">
+      <button id="camBtn" type="button" aria-pressed="false" title="Webcam background (B)">
+        Webcam
+      </button>
+      <button id="skelBtn" type="button" aria-pressed="true" title="Hand skeleton overlay (H)">
+        Hands
+      </button>
+      <button id="pauseBtn" type="button" aria-pressed="false" title="Pause the feed (P)">
+        Pause
+      </button>
+      <button
+        id="helpBtn"
+        type="button"
+        title="Gestures &amp; shortcuts (?)"
+        aria-haspopup="dialog"
+      >
+        Help
+      </button>
+    </nav>
+
+    <section class="stats" aria-label="Live statistics">
+      <div>Events / s<b id="statEps">0.0</b></div>
+      <div>Total<b id="statTotal">0</b></div>
+      <div>In flight<b id="statActive">0</b></div>
+      <div class="stat-fps">FPS<b id="statFps">—</b></div>
+    </section>
+
+    <aside id="panel" class="panel" aria-label="Live threat feed"></aside>
+
+    <div id="indicator" class="indicator" data-mode="none" hidden>
+      <i class="ind-dot" aria-hidden="true"></i>
+      <span class="ind-label" role="status" aria-live="polite">No hands</span>
+      <span class="ind-meta"></span>
+      <span class="ind-bar" hidden><span></span></span>
+    </div>
+
+    <div id="tooltip" class="tooltip" role="status" aria-live="polite" hidden></div>
+
+    <div id="help" class="sheet" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+      <div class="sheet-card">
+        <div class="sheet-head">
+          <h2 id="helpTitle">Controls</h2>
+          <button id="helpClose" type="button" class="ghost" aria-label="Close help">Close</button>
+        </div>
+        <table class="help-table">
+          <thead>
+            <tr>
+              <th>Action</th>
+              <th>Gesture</th>
+              <th>Mouse / keys</th>
+            </tr>
+          </thead>
+          <tbody id="helpRows"></tbody>
+        </table>
+        <p class="privacy">
+          Hand tracking runs entirely in your browser. Your camera stream never leaves this device.
+        </p>
+      </div>
+    </div>
+
+    <div id="start" class="start" role="dialog" aria-modal="true" aria-labelledby="startTitle">
+      <div class="start-card">
+        <h2 id="startTitle" class="start-title">Aegis</h2>
+        <p class="start-lede">
+          A live map of simulated cyber attacks,<br />steered with your hands.
+        </p>
+        <button id="startCam" type="button" class="primary">Enable camera</button>
+        <div id="startMsg" class="start-msg" role="status" aria-live="polite"></div>
+        <div id="startDetail" class="start-detail"></div>
+        <button id="startMouse" type="button" class="ghost">Continue with mouse</button>
+        <p class="start-privacy">
+          Hand tracking runs entirely in your browser.<br />Your camera stream never leaves this
+          device.
+        </p>
+      </div>
+    </div>
+
+    <div id="fatal" class="start" role="alertdialog" aria-labelledby="fatalTitle" hidden>
+      <div class="start-card">
+        <h2 id="fatalTitle" class="start-title">Aegis</h2>
+        <p class="start-msg err">
+          This browser or device does not support WebGL&nbsp;2, which Aegis needs to draw the globe.
+          Try a recent Chrome, Edge, Firefox or Safari with hardware acceleration enabled.
+        </p>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
